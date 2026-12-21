@@ -1,0 +1,210 @@
+// All site copy and settings live here so they can be reviewed and edited in one place.
+
+export const SITE = {
+  name: "Grit Loans",
+  tagline: "Real Estate Investor Financing",
+  url: "https://gritloans.com",
+  // Placeholders. Replace with confirmed contact details before launch.
+  phone: "(000) 000-0000",
+  email: "email@gritloans.com",
+};
+
+// Switches for sections that need approved material before going public.
+export const FEATURES = {
+  // Set to false before launch unless real, approved closings have replaced the examples.
+  showClosings: true,
+};
+
+export type SectionId = "calculator" | "why" | "process" | "closings" | "faq";
+
+export const NAV_LINKS: { id: SectionId; label: string }[] = [
+  { id: "calculator", label: "DSCR Calculator" },
+  { id: "why", label: "Why Grit" },
+  { id: "process", label: "Process" },
+  { id: "closings", label: "Closings" },
+  { id: "faq", label: "FAQ" },
+];
+
+export type SceneVariant = "hero" | "rental" | "flip" | "bridge" | "construction";
+export type ProgramId = "dscr" | "flip" | "bridge" | "construction";
+export type HighlightKey = "properties" | "amounts" | "leverage" | "income";
+
+export type Program = {
+  id: ProgramId;
+  scene: SceneVariant;
+  name: string;
+  short: string;
+  blurb: string;
+  uses: string[];
+  primary?: boolean;
+  // null shows "To be confirmed".
+  highlights: Record<HighlightKey, string | null>;
+  more: [string, string][];
+};
+
+// DRAFT TERMS: carried over from the DSCR World site. Peyton must confirm before launch.
+export const PROGRAMS: Program[] = [
+  {
+    id: "dscr",
+    scene: "rental",
+    name: "DSCR Rental Property Loans",
+    short: "DSCR Rental Loans",
+    blurb:
+      "Long-term financing for rental properties, where the property's rental income is a central part of the review.",
+    uses: ["Buying a rental property", "Refinancing a rental you own"],
+    primary: true,
+    highlights: {
+      properties: "Single-family and 1 to 10 unit rentals",
+      amounts: "$75K to $3M",
+      leverage: "Up to 80% LTV on purchases",
+      income: "No personal income or employment verification",
+    },
+    more: [
+      ["Term", "30-year fixed, with interest-only options"],
+      ["Minimum DSCR", "0.80"],
+      ["Minimum credit score", "660"],
+    ],
+  },
+  {
+    id: "flip",
+    scene: "flip",
+    name: "Fix-and-Flip Loans",
+    short: "Fix-and-Flip Loans",
+    blurb: "Short-term financing to buy and renovate a property you plan to sell.",
+    uses: ["Purchase plus renovation", "Projects with a planned resale"],
+    highlights: {
+      properties: null,
+      amounts: null,
+      leverage: "Up to 90% of purchase and 100% of rehab, capped at 75% of after-repair value",
+      income: null,
+    },
+    more: [["Term", "12 to 24 months"]],
+  },
+  {
+    id: "bridge",
+    scene: "bridge",
+    name: "Bridge Loans",
+    short: "Bridge Loans",
+    blurb:
+      "Short-term financing that carries a deal from where it is today to its long-term plan, such as a sale or a refinance.",
+    uses: ["Closing on a tight timeline", "Holding a property until a refinance"],
+    highlights: {
+      properties: "Residential and commercial properties",
+      amounts: null,
+      leverage: "Up to 80% LTV",
+      income: null,
+    },
+    more: [["Payments", "Interest only"]],
+  },
+  {
+    id: "construction",
+    scene: "construction",
+    name: "Ground-Up Construction Loans",
+    short: "Ground-Up Construction",
+    blurb: "Financing to build new investment property from the ground up.",
+    uses: ["New builds to sell", "New builds to rent"],
+    highlights: {
+      properties: "Single-family to small multifamily",
+      amounts: null,
+      leverage: "Up to 85% of total project cost",
+      income: null,
+    },
+    more: [["Funding", "Released in draws as work is completed"]],
+  },
+];
+
+export const HIGHLIGHT_LABELS: [HighlightKey, string][] = [
+  ["properties", "Eligible properties"],
+  ["amounts", "Loan amounts"],
+  ["leverage", "Leverage"],
+  ["income", "Income documentation"],
+];
+
+export type ValueKey = "speed" | "sense" | "reliability";
+
+export const VALUES: { key: ValueKey; title: string; body: string; benefit: string }[] = [
+  {
+    key: "speed",
+    title: "Speed",
+    body:
+      "Good deals come with deadlines. We respond quickly, ask for what we need up front, and keep your file moving so you can plan around a real timeline.",
+    benefit: "You spend less time waiting and more time on the deal.",
+  },
+  {
+    key: "sense",
+    title: "Common-Sense Lending",
+    body:
+      "We look at the property, the numbers, and your plan, then tell you plainly what works and what does not.",
+    benefit: "You get a clear answer and the reasoning behind it.",
+  },
+  {
+    key: "reliability",
+    title: "Reliability",
+    body:
+      "We tell you what we can do and then we do it. If something changes along the way, you hear it from us first.",
+    benefit: "You can make commitments to sellers and partners with confidence.",
+  },
+];
+
+export const STEPS = [
+  {
+    title: "Tell us about the deal",
+    body: "Share the property, the loan type, and a rough loan amount. The quote form takes about a minute.",
+  },
+  {
+    title: "Talk through your options",
+    body: "A person reviews your scenario with you and explains which financing fits and why.",
+  },
+  {
+    title: "Apply and move through underwriting",
+    body: "You complete an application and send documents. We coordinate the steps and keep you updated.",
+  },
+  {
+    title: "Close and fund",
+    body: "You sign, the loan funds, and we stay in touch for your next property.",
+  },
+];
+
+// Example placeholders only. Replace with approved, verified closings.
+// Real closings get no stock or generated photos: a real photo of the property, or none.
+export const CLOSINGS = [
+  { program: "DSCR Rental", type: "Single-family rental purchase" },
+  { program: "Fix-and-Flip", type: "Purchase and renovation" },
+  { program: "Bridge", type: "Short-term bridge to refinance" },
+  { program: "Construction", type: "Ground-up new build" },
+];
+
+export const FAQS = [
+  {
+    q: "What is a DSCR loan?",
+    a: "A DSCR loan is financing for a rental property where the property's rental income, compared with its monthly payment, is a central part of the review. DSCR stands for debt service coverage ratio.",
+  },
+  {
+    q: "How is DSCR calculated?",
+    a: "A common simplified method divides the monthly rent by the monthly payment, including principal, interest, taxes, insurance, and any association dues. The calculator on this page uses that method. Lenders can calculate it differently, so treat the result as an estimate.",
+  },
+  {
+    q: "What DSCR do I need to qualify?",
+    a: "It depends on the loan program, the property, and the rest of your scenario. Send us the details and we will tell you where your deal stands.",
+  },
+  {
+    q: "What is the difference between a fix-and-flip loan and a bridge loan?",
+    a: "Both are short-term. A fix-and-flip loan is built around buying and renovating a property to sell. A bridge loan covers a gap in timing, such as holding a property until it is sold or refinanced into long-term financing.",
+  },
+  {
+    q: "How does ground-up construction financing work?",
+    a: "Construction financing pays for building a new property. Funds are typically released in stages as work is completed. We will walk you through how it would work for your project.",
+  },
+  {
+    q: "Which states do you lend in?",
+    a: "Availability depends on the state and the loan program. Tell us where the property is and we will confirm.",
+  },
+  {
+    q: "What do I need to request a quote?",
+    a: "Your contact information, the loan type, the property state, and an estimated loan amount. Please do not send Social Security numbers, bank statements, or other sensitive documents through the quote form.",
+  },
+];
+
+export const STATES: [string, string][] = [
+  ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"],
+];
