@@ -6,7 +6,7 @@ import Calculator from "./Calculator";
 import QuoteForm from "./QuoteForm";
 import { Photo } from "./Scene";
 import {
-  CLOSINGS, FAQS, FEATURES, HIGHLIGHT_LABELS, NAV_LINKS, PROGRAMS, SITE, STEPS, VALUES,
+  CLOSINGS, FAQS, FEATURES, HIGHLIGHT_LABELS, LEGAL, NAV_LINKS, PROGRAMS, SITE, STEPS, VALUES,
   type Program, type ProgramId, type ValueKey,
 } from "@/lib/data";
 import { scrollToId } from "@/lib/dscr";
@@ -271,6 +271,10 @@ function Faq() {
   );
 }
 
+function LegalSlot({ label, value }: { label: string; value: string | null }) {
+  return <li>{value ?? <><span className="ph">Placeholder</span> {label}</>}</li>;
+}
+
 function Footer({ onQuote, onProgram }: { onQuote: OnQuote; onProgram: (id: ProgramId) => void }) {
   const go = (id: string) => (e: MouseEvent) => { e.preventDefault(); scrollToId(id); };
   return (
@@ -304,17 +308,21 @@ function Footer({ onQuote, onProgram }: { onQuote: OnQuote; onProgram: (id: Prog
         </div>
       </div>
       <div className="wrap legal">
-        <ul className="legal-slots" aria-label="Legal information to be added">
-          <li><span className="ph">Placeholder</span> Privacy Policy</li>
-          <li><span className="ph">Placeholder</span> Terms of Use</li>
-          <li><span className="ph">Placeholder</span> Licensing and NMLS information</li>
-          <li><span className="ph">Placeholder</span> Legal disclosures</li>
+        <ul className="legal-slots" aria-label="Legal information">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <LegalSlot label="Legal company name" value={LEGAL.entityName} />
+          <LegalSlot label="Company NMLS" value={LEGAL.companyNmls && "Company NMLS #" + LEGAL.companyNmls} />
+          <LegalSlot label="Peyton Pedersen NMLS" value={LEGAL.individualNmls && "Peyton Pedersen NMLS #" + LEGAL.individualNmls} />
+          <LegalSlot label="Business address" value={LEGAL.address} />
         </ul>
         <p>
-          Legal entity name, licensing details, and required disclosures will be added here after review.
-          Nothing on this site is an offer or a commitment to lend.
+          Grit Loans offers financing for business and investment purposes only. Loans are not for personal, family,
+          or household use. Nothing on this site is an offer or a commitment to lend. All loans are subject to borrower and property review,
+          underwriting approval, and applicable state licensing requirements. Rates, terms, and programs can change
+          without notice and may not be available in every state.
         </p>
-        <p>© {new Date().getFullYear()} Grit Loans.</p>
+        <p>© {new Date().getFullYear()} {LEGAL.entityName ?? SITE.name}. All rights reserved.</p>
       </div>
     </footer>
   );
@@ -338,7 +346,7 @@ export default function HomePage() {
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); scrollToId("main"); }}>Skip to content</a>
       {!SITE_LIVE && (
-        <p className="preview-bar"><b>Preview build</b> Forms run in demo mode. Images, contact details, closings, and legal text are placeholders.</p>
+        <p className="preview-bar"><b>Preview build</b> Forms run in demo mode. Closings are examples. Loan terms and legal text are drafts.</p>
       )}
       <Nav onQuote={() => onQuote()} onProgram={onProgram} links={LINKS} />
       <main id="main">

@@ -4,9 +4,26 @@ export const SITE = {
   name: "Grit Loans",
   tagline: "Real Estate Investor Financing",
   url: "https://gritloans.com",
-  // Placeholders. Replace with confirmed contact details before launch.
-  phone: "(000) 000-0000",
-  email: "email@gritloans.com",
+  phone: "(660) 853-2707",
+  email: "peyton@gritloans.com",
+};
+
+// Legal details. Peyton must supply these. null shows a "Placeholder" tag in the footer.
+export const LEGAL: {
+  entityName: string | null;
+  companyNmls: string | null;
+  individualNmls: string | null;
+  address: string | null;
+  policiesApproved: boolean;
+  effectiveDate: string | null;
+} = {
+  entityName: null, // Exact registered name, e.g. "Example Company, LLC"
+  companyNmls: null, // Number only
+  individualNmls: null, // Peyton's number only
+  address: null,
+  // true removes the "Draft" notice from the Privacy Policy and Terms of Use.
+  policiesApproved: false,
+  effectiveDate: null, // e.g. "January 15, 2027"
 };
 
 // Switches for sections that need approved material before going public.
