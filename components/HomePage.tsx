@@ -216,7 +216,7 @@ function Closings() {
         </div>
         <div className="closings">
           {CLOSINGS.map((c) => (
-            <article key={c.program} className="closing">
+            <article key={c.location} className="closing">
               <div className="closing-body">
                 <p className="closing-program">{c.program}</p>
                 <h3>{c.type}</h3>

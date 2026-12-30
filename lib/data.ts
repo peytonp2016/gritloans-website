@@ -190,6 +190,7 @@ export const STEPS = [
 // Closings get no stock or generated photos: a real photo of the property, or none.
 export const CLOSINGS = [
   { program: "DSCR Rental", type: "Single-family rental financing", amount: "$1,325,000", location: "Nashville, Tennessee" },
+  { program: "DSCR Rental", type: "Single-family rental financing", amount: "$1,396,500", location: "Camdenton, Missouri" },
   { program: "Fix-and-Flip", type: "Purchase and renovation", amount: "$650,000", location: "Brooksville, Florida" },
   { program: "Bridge", type: "Short-term bridge financing", amount: "$80,000", location: "Wichita, Kansas" },
 ];
