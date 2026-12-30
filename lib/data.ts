@@ -22,8 +22,8 @@ export const LEGAL: {
   individualNmls: "2306529", // Peyton's number only
   address: "307 NW 5th Street, Leon, IA 50144",
   // true removes the "Draft" notice from the Privacy Policy and Terms of Use.
-  policiesApproved: false,
-  effectiveDate: null, // e.g. "January 15, 2027"
+  policiesApproved: true, // Approved by Peyton, December 30, 2026
+  effectiveDate: "December 30, 2026", // e.g. "January 15, 2027"
 };
 
 // Switches for sections that need approved material before going public.
@@ -31,7 +31,7 @@ export const FEATURES = {
   showClosings: true,
 };
 
-// Shown under the quote form button and saved with each request. DRAFT until reviewed.
+// Shown under the quote form button and saved with each request. Approved by Peyton, December 30, 2026.
 export const CONSENT_TEXT =
   "By requesting a quote, you agree that Grit Loans may call, text, or email you about your request. Agreeing to texts is not required to get a loan. Message and data rates may apply. Reply STOP to end texts.";
 

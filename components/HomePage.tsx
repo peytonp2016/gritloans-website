@@ -12,6 +12,7 @@ import {
 import { scrollToId } from "@/lib/dscr";
 
 const SITE_LIVE = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
+const FORM_LIVE = process.env.NEXT_PUBLIC_LEAD_FORM_LIVE === "true";
 const LINKS = NAV_LINKS.filter((l) => l.id !== "closings" || FEATURES.showClosings);
 
 type OnQuote = (id?: ProgramId) => void;
@@ -96,7 +97,7 @@ function ProgramDetails({ program, onClose, onQuote }: { program: Program; onClo
         <h4>Program highlights</h4>
         <Highlights program={program} more />
         <p className="modal-note">
-          Draft terms pending confirmation. Actual terms depend on the property, the borrower, and the market,
+          Actual terms depend on the property, the borrower, and the market,
           and can change. This is not a commitment to lend.
         </p>
         <button type="button" className="btn btn-green btn-block btn-lg" id="modal-quote" onClick={() => { onClose(); onQuote(program.id); }}>
@@ -117,9 +118,6 @@ function Programs({ onQuote, flash }: { onQuote: OnQuote; flash: string }) {
           <p className="eyebrow">Loan programs</p>
           <h2>Four ways to finance the deal</h2>
           <p className="lede">Compare the highlights to see where your deal fits, then request a quote or open the full program details.</p>
-          <p className="notice">
-            <b>Draft terms.</b> Program highlights are being finalized and may change before launch.
-          </p>
         </div>
         <div className="cards">
           {PROGRAMS.map((p) => (
@@ -341,7 +339,7 @@ export default function HomePage() {
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); scrollToId("main"); }}>Skip to content</a>
       {!SITE_LIVE && (
-        <p className="preview-bar"><b>Preview build</b> Forms run in demo mode. Loan terms and legal text are drafts.</p>
+        <p className="preview-bar"><b>Preview build</b> {FORM_LIVE ? "We are putting the finishing touches on this site." : "The quote form is in demo mode. Please call or email us."}</p>
       )}
       <Nav onQuote={() => onQuote()} onProgram={onProgram} links={LINKS} />
       <main id="main">
