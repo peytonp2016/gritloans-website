@@ -217,7 +217,7 @@ export const FAQS = [
   },
   {
     q: "Which states do you lend in?",
-    a: "We can help with investment properties in all 50 states. In some states we work through a licensed partner, and programs can vary by state. Tell us where the property is and we will confirm your options.",
+    a: "Availability depends on the state and the loan program. Tell us where the property is and we will confirm.",
   },
   {
     q: "What do I need to request a quote?",
