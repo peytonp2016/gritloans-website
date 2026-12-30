@@ -1,7 +1,10 @@
-// Grit Loans quote requests: saves each one to this Google Sheet and emails Peyton.
+// Grit Loans quote requests: saves each one to this Google Sheet, emails Peyton, and emails the lead a confirmation.
 // Paste into Extensions > Apps Script inside the Sheet. Run "setup" once, then deploy as a web app.
 
 const NOTIFY_EMAIL = "peyton@gritloans.com";
+const CONTACT_PHONE = "(660) 853-2707";
+const APPLY_URL = "https://prod.lendingpad.com/grit-loans/pos#/";
+const SEND_CONFIRMATION = true; // false turns off the email to the lead
 const TAB_NAME = "Quote Requests";
 const HEADERS = [
   "Received", "Status", "Next step", "Next step date", "Name", "Phone", "Email", "Loan type", "Property state",
@@ -29,6 +32,7 @@ function doPost(e) {
     const lead = JSON.parse(e.postData.contents);
     if (!lead.name || !lead.email || !lead.phone) return reply_({ ok: false, error: "Missing contact details" });
     saveLead_(lead);
+    confirmToLead_(lead);
     return reply_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -87,6 +91,58 @@ function saveLead_(lead) {
   } catch (err) {
     console.error("Saved, but the email did not send: " + err);
   }
+}
+
+// Sends the lead a copy of the basics. Their credit score and phone are left out in case the address was mistyped.
+function confirmToLead_(lead) {
+  if (!SEND_CONFIRMATION) return;
+  try {
+    // At most one confirmation per address every 6 hours, so the form cannot be used to flood someone.
+    const cache = CacheService.getScriptCache();
+    const key = "sent:" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(lead.email).trim().toLowerCase()));
+    if (cache.get(key)) return;
+
+    // First name only, and only if it looks like a name.
+    const first = String(lead.name).trim().split(/\s+/)[0];
+    const hello = /^[\p{L}'’-]{1,30}$/u.test(first) ? "Hi " + first + "," : "Hello,";
+    const details = [
+      ["Loan type", oneLine_(lead.productName || lead.product)],
+      ["Property state", oneLine_(lead.state)],
+      ["Estimated loan amount", "$" + Number(lead.amount || 0).toLocaleString("en-US")],
+    ];
+    const intro = "Thank you for your quote request. Someone from Grit Loans will reach out to you shortly to get a few more details so we can give you an accurate quote.";
+    const apply = "If you would rather get started now, you can fill out the full application. It gives us the information we need to work on your quote.";
+    const close = "Questions, or need to correct something? Reply to this email or call " + CONTACT_PHONE + ".";
+    const safety = "Please do not email Social Security numbers, bank statements, or other sensitive documents.";
+    const fine = "This is not a loan approval or a commitment to lend. You received this email because this address was entered in the quote form at gritloans.com. If that was not you, you can ignore it.";
+
+    MailApp.sendEmail({
+      to: String(lead.email).trim(),
+      replyTo: NOTIFY_EMAIL,
+      name: "Grit Loans",
+      subject: "We received your quote request",
+      body: [
+        hello, "", intro, "", "What you sent us:", ...details.map((d) => d[0] + ": " + d[1]), "",
+        apply, "Start your application: " + APPLY_URL, "", close, "", safety, "",
+        "Grit Loans", CONTACT_PHONE, NOTIFY_EMAIL, "https://gritloans.com", "", fine,
+      ].join("\n"),
+      htmlBody:
+        '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#06203D;max-width:560px">' +
+        "<p>" + html_(hello) + "</p><p>" + intro + "</p><p><b>What you sent us</b><br>" +
+        details.map((d) => d[0] + ": " + html_(d[1])).join("<br>") + "</p><p>" + apply + "</p>" +
+        '<p><a href="' + APPLY_URL + '" style="display:inline-block;background:#55AE10;color:#031429;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px">Start My Application</a></p>' +
+        "<p>" + close + "</p><p>" + safety + "</p>" +
+        "<p><b>Grit Loans</b><br>" + CONTACT_PHONE + "<br>" + NOTIFY_EMAIL + '<br><a href="https://gritloans.com">gritloans.com</a></p>' +
+        '<p style="font-size:12px;color:#5B6B80">' + fine + "</p></div>",
+    });
+    cache.put(key, "1", 21600);
+  } catch (err) {
+    console.error("Saved, but the confirmation did not send: " + err);
+  }
+}
+
+function html_(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function book_() {
