@@ -35,7 +35,7 @@ Set these under Project > Settings > Environment Variables. See `.env.example`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_LIVE` | `true` removes the "Preview build" bar and lets search engines index the site | off |
 | `NEXT_PUBLIC_LEAD_FORM_LIVE` | `true` makes the quote form actually send requests | off (demo mode) |
-| `LEAD_WEBHOOK_URL` | Private address the server forwards quote requests to (RAD CRM or a form-to-email service) | empty |
+| `LEAD_WEBHOOK_URL` | Private address the server forwards quote requests to (the Google script in `google/quote-requests.gs` for now, RAD CRM later) | empty |
 
 Turn on the lead form only after `LEAD_WEBHOOK_URL` is set and a test submission has arrived where it should.
 

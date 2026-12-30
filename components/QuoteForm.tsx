@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { CREDIT_SCORES, PROGRAMS, STATES, SITE } from "@/lib/data";
+import { CONSENT_TEXT, CREDIT_SCORES, PROGRAMS, STATES, SITE } from "@/lib/data";
 import { EMPTY_LEAD, LEAD_FIELD_ORDER, validateLead, type LeadFields } from "@/lib/lead";
 
 // The form only sends data when this is "true" in Vercel's settings.
@@ -180,7 +180,7 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
               <button type="submit" className="btn btn-green btn-block btn-lg" id="q-submit" disabled={status === "sending"}>
                 {status === "sending" ? "Sending..." : "Request My Quote"}
               </button>
-              <p className="fine">Consent and privacy language will appear here once it has been reviewed.</p>
+              <p className="fine">{CONSENT_TEXT} See our <a href="/privacy">Privacy Policy</a>.</p>
             </form>
         </div>
       </div>

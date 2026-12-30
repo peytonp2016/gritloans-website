@@ -7,6 +7,7 @@
 // service), add consent wording to the form, and confirm the privacy policy covers it.
 
 import { NextResponse } from "next/server";
+import { CONSENT_TEXT, PROGRAMS } from "@/lib/data";
 import { LEAD_FIELD_ORDER, validateLead, type LeadFields } from "@/lib/lead";
 
 export async function POST(request: Request) {
@@ -39,6 +40,8 @@ export async function POST(request: Request) {
   const attribution = typeof body.attribution === "object" && body.attribution ? body.attribution : {};
   const lead = {
     ...fields,
+    productName: PROGRAMS.find((p) => p.id === fields.product)?.name,
+    consent: CONSENT_TEXT,
     amount: Number(fields.amount.replace(/\D/g, "")),
     attribution,
     submittedAt: new Date().toISOString(),
@@ -52,6 +55,9 @@ export async function POST(request: Request) {
       body: JSON.stringify(lead),
     });
     if (!res.ok) throw new Error("Destination returned " + res.status);
+    // Google scripts answer "200 OK" even when they fail, so require a clear yes.
+    const result = await res.json().catch(() => null);
+    if (result?.ok !== true) throw new Error("Destination did not confirm the request was saved");
   } catch (err) {
     // Do not log the lead itself: it contains personal information.
     console.error("Lead forwarding failed:", err instanceof Error ? err.message : "unknown error");

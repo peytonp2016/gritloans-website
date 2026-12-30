@@ -34,6 +34,10 @@ export const FEATURES = {
   showClosings: true,
 };
 
+// Shown under the quote form button and saved with each request. DRAFT until reviewed.
+export const CONSENT_TEXT =
+  "By requesting a quote, you agree that Grit Loans may call, text, or email you about your request. Agreeing to texts is not required to get a loan. Message and data rates may apply. Reply STOP to end texts.";
+
 export type SectionId = "calculator" | "why" | "process" | "closings" | "faq";
 
 export const NAV_LINKS: { id: SectionId; label: string }[] = [
