@@ -5,10 +5,11 @@ const NOTIFY_EMAIL = "peyton@gritloans.com";
 const CONTACT_PHONE = "(660) 853-2707";
 const APPLY_URL = "https://prod.lendingpad.com/grit-loans/pos#/";
 const SEND_CONFIRMATION = true; // false turns off the email to the lead
+const SCRIPT_VERSION = "4"; // shown in the Sheet, so you can tell which code is live
 const TAB_NAME = "Quote Requests";
 const HEADERS = [
   "Received", "Status", "Next step", "Next step date", "Name", "Phone", "Email", "Loan type", "Property state",
-  "Loan amount", "Credit score", "How they found us", "Campaign", "Consent shown", "Notes",
+  "Loan amount", "Credit score", "How they found us", "Campaign", "Consent shown", "Notes", "Confirmation email",
 ];
 const STATUSES = [
   "New", "Contacted", "Qualified", "Application started", "Application submitted",
@@ -31,8 +32,13 @@ function doPost(e) {
   try {
     const lead = JSON.parse(e.postData.contents);
     if (!lead.name || !lead.email || !lead.phone) return reply_({ ok: false, error: "Missing contact details" });
-    saveLead_(lead);
-    confirmToLead_(lead);
+    const rowNumber = saveLead_(lead);
+    // The request is saved by now, so nothing below may show the visitor an error.
+    try {
+      getTab_().getRange(rowNumber, HEADERS.length).setValue(confirmToLead_(lead) + " (script " + SCRIPT_VERSION + ")");
+    } catch (err) {
+      console.error("Saved, but could not record the confirmation result: " + err);
+    }
     return reply_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -51,15 +57,17 @@ function saveLead_(lead) {
   const campaign = [a.utm_medium, a.utm_campaign, a.utm_content, a.utm_term].filter(Boolean).join(" / ");
   const row = [
     new Date(), "New", "Call or text", "", lead.name, lead.phone, lead.email, lead.productName || lead.product, lead.state,
-    Number(lead.amount) || "", lead.credit, source, campaign, lead.consent || "", "",
+    Number(lead.amount) || "", lead.credit, source, campaign, lead.consent || "", "", "",
   ].map(safe_);
 
   // One at a time, so two requests at once cannot land on the same row.
+  let rowNumber;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const tab = getTab_();
-    tab.getRange(tab.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+    rowNumber = tab.getLastRow() + 1;
+    tab.getRange(rowNumber, 1, 1, row.length).setValues([row]);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -91,16 +99,18 @@ function saveLead_(lead) {
   } catch (err) {
     console.error("Saved, but the email did not send: " + err);
   }
+  return rowNumber;
 }
 
+// Returns a short result for the Sheet.
 // Sends the lead a copy of the basics. Their credit score and phone are left out in case the address was mistyped.
 function confirmToLead_(lead) {
-  if (!SEND_CONFIRMATION) return;
+  if (!SEND_CONFIRMATION) return "Turned off";
   try {
     // At most one confirmation per address every 6 hours, so the form cannot be used to flood someone.
     const cache = CacheService.getScriptCache();
     const key = "sent:" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(lead.email).trim().toLowerCase()));
-    if (cache.get(key)) return;
+    if (cache.get(key)) return "Skipped: already sent to this address in the last 6 hours";
 
     // First name only, and only if it looks like a name.
     const first = String(lead.name).trim().split(/\s+/)[0];
@@ -136,8 +146,10 @@ function confirmToLead_(lead) {
         '<p style="font-size:12px;color:#5B6B80">' + fine + "</p></div>",
     });
     cache.put(key, "1", 21600);
+    return "Sent";
   } catch (err) {
     console.error("Saved, but the confirmation did not send: " + err);
+    return "Failed: " + err;
   }
 }
 
@@ -152,7 +164,12 @@ function book_() {
 function getTab_() {
   const book = book_();
   let tab = book.getSheetByName(TAB_NAME);
-  if (tab) return tab;
+  if (tab) {
+    // Adds the newest column heading to a tab made by an earlier version.
+    const last = tab.getRange(1, HEADERS.length);
+    if (!last.getValue()) last.setValue(HEADERS[HEADERS.length - 1]).setFontWeight("bold").setBackground("#06203D").setFontColor("#FFFFFF");
+    return tab;
+  }
   tab = book.insertSheet(TAB_NAME, 0);
   tab.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold").setBackground("#06203D").setFontColor("#FFFFFF");
   tab.setFrozenRows(1);
