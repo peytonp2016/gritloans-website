@@ -149,21 +149,50 @@ const SCENES: Record<SceneVariant, () => ReactElement> = {
       <Tree x={720} base={420} />
     </g>
   ),
+  // One house, half worn and half renovated.
   flip: () => (
     <g>
-      <House x={230} base={420} w={320} h={170} roof={60} seed={5} wall={C.wallShade} />
-      <rect x="390" y="250" width="160" height="170" fill={C.wall} opacity="0.92" />
-      <Windows x={390} y={260} w={160} h={114} seed={3} />
+      {/* Worn side */}
+      <rect x="230" y="250" width="160" height="170" fill="#8397B0" />
+      <polygon points="214,250 390,176 390,250" fill="#22364F" />
+      <g fill={C.far}>
+        <rect x="296" y="222" width="26" height="8" rx="1" />
+        <rect x="340" y="206" width="26" height="8" rx="1" />
+        <rect x="350" y="230" width="26" height="8" rx="1" />
+      </g>
+      {[262, 326].map((x) => (
+        <g key={x}>
+          <rect x={x} y="290" width="38" height="46" rx="2" fill={C.near} />
+          <g stroke="#B08A5B" strokeWidth="8" strokeLinecap="round">
+            <line x1={x - 3} y1="300" x2={x + 41} y2="310" />
+            <line x1={x - 3} y1="326" x2={x + 41} y2="318" />
+          </g>
+        </g>
+      ))}
+      <path d="M244 420l8 -22l-7 -12l10 -20M372 250l-7 16l8 10" fill="none" stroke="#5B708C" strokeWidth="3" strokeLinejoin="round" />
+      {/* Renovated side */}
+      <rect x="390" y="250" width="160" height="170" fill="#fff" />
+      <polygon points="390,176 566,250 390,250" fill={C.roof} />
+      <rect x="390" y="250" width="160" height="7" fill={C.wallShade} />
+      <g fill={C.light} stroke={C.wallShade} strokeWidth="4">
+        <rect x="484" y="290" width="38" height="46" rx="2" />
+        <rect x="418" y="290" width="38" height="46" rx="2" />
+      </g>
+      <g stroke={C.wallShade} strokeWidth="3">
+        <path d="M503 290v46M484 313h38M437 290v46M418 313h38" />
+      </g>
+      <rect x="480" y="356" width="38" height="64" rx="3" fill={C.green} />
+      <circle cx="510" cy="390" r="3" fill="#fff" />
+      <rect x="386" y="176" width="8" height="244" fill={C.green} />
+      {/* Ladder against the worn side */}
       <g stroke={C.green} strokeWidth="6" strokeLinecap="round">
-        <line x1="610" y1="420" x2="560" y2="230" />
-        <line x1="650" y1="420" x2="600" y2="230" />
+        <line x1="150" y1="418" x2="208" y2="228" />
+        <line x1="188" y1="418" x2="246" y2="228" />
         {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} x1={603 - i * 9.5} y1={392 - i * 36} x2={643 - i * 9.5} y2={392 - i * 36} />
+          <line key={i} x1={159.2 + i * 10.4} y1={388 - i * 34} x2={197.2 + i * 10.4} y2={388 - i * 34} />
         ))}
       </g>
-      <polygon points="70,372 200,372 186,420 84,420" fill={C.far} />
-      <rect x="66" y="364" width="138" height="10" fill={C.mid} />
-      <Tree x={720} base={420} s={0.9} />
+      <Tree x={640} base={420} s={1.1} />
     </g>
   ),
   // One property, two dates: the old loan coming due, and the later sale or refinance.
