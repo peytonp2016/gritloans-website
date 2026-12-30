@@ -1,7 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { PROGRAMS, STATES, SITE } from "@/lib/data";
+import { CREDIT_SCORES, PROGRAMS, STATES, SITE } from "@/lib/data";
 import { EMPTY_LEAD, LEAD_FIELD_ORDER, validateLead, type LeadFields } from "@/lib/lead";
 
 // The form only sends data when this is "true" in Vercel's settings.
@@ -48,7 +49,8 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 export default function QuoteForm({ preselect }: { preselect: { value: string; tick: number } }) {
   const [vals, setVals] = useState<LeadFields>(EMPTY_LEAD);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
+  const router = useRouter();
   const [trap, setTrap] = useState("");
 
   useEffect(() => {
@@ -81,8 +83,8 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
       return;
     }
     if (!LIVE) {
-      // DEMO MODE: nothing is sent or stored.
-      setStatus("done");
+      // DEMO MODE: nothing is sent or stored. The next page says so.
+      router.push("/quote-received");
       return;
     }
     setStatus("sending");
@@ -92,21 +94,14 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...vals, company_website: trap, attribution: readAttribution() }),
       });
-      setStatus(res.ok ? "done" : "failed");
+      if (res.ok) router.push("/quote-received");
+      else setStatus("failed");
     } catch {
       setStatus("failed");
     }
   };
 
-  const reset = () => {
-    setVals(EMPTY_LEAD);
-    setTouched({});
-    setStatus("idle");
-  };
-
   const errorCount = LEAD_FIELD_ORDER.filter((k) => touched[k] && errors[k]).length;
-  const productName = PROGRAMS.find((p) => p.id === vals.product)?.name;
-  const stateName = STATES.find((s) => s[0] === vals.state)?.[1];
 
   return (
     <section id="quote" className="section section-navy quote">
@@ -114,7 +109,7 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
         <div className="quote-copy">
           <p className="eyebrow eyebrow-light">Get a quote</p>
           <h2>Tell us about your deal</h2>
-          <p className="lede">Six quick fields. A person reviews every request and follows up to talk through your options.</p>
+          <p className="lede">Seven quick fields. A person reviews every request and follows up to talk through your options.</p>
           <ul className="checks">
             <li>No Social Security number needed to ask</li>
             <li>No documents to upload at this step</li>
@@ -130,33 +125,6 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
         <div className="quote-card">
           {!LIVE && <p className="demo-flag"><b>Demo mode</b> This form does not send or store anything yet.</p>}
 
-          {status === "done" ? (
-            <div className="done" role="status">
-              <div className="done-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </div>
-              {LIVE ? (
-                <>
-                  <h3>Thanks. Your request is in.</h3>
-                  <p>Someone from Grit Loans will follow up to talk through your options.</p>
-                </>
-              ) : (
-                <>
-                  <h3>The form works. Nothing was sent.</h3>
-                  <p>Every field passed validation. Once the form is connected, this request would go to the Grit Loans team:</p>
-                  <dl className="done-list">
-                    <div><dt>Name</dt><dd>{vals.name.trim()}</dd></div>
-                    <div><dt>Email</dt><dd>{vals.email.trim()}</dd></div>
-                    <div><dt>Phone</dt><dd>{vals.phone}</dd></div>
-                    <div><dt>Loan product</dt><dd>{productName}</dd></div>
-                    <div><dt>Property state</dt><dd>{stateName}</dd></div>
-                    <div><dt>Estimated loan amount</dt><dd>${vals.amount}</dd></div>
-                  </dl>
-                </>
-              )}
-              <button type="button" className="btn btn-outline" id="q-reset" onClick={reset}>Start a new request</button>
-            </div>
-          ) : (
             <form onSubmit={submit} noValidate aria-label="Financing inquiry">
               {errorCount > 0 && (
                 <p className="form-alert" role="alert">
@@ -199,6 +167,12 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
                   </div>
                 </Field>
               </div>
+              <Field id="q-credit" label="Estimated credit score" error={show("credit")}>
+                <select {...props("credit")} onChange={change("credit")}>
+                  <option value="">Select a range</option>
+                  {CREDIT_SCORES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </Field>
               <div className="trap" aria-hidden="true">
                 <label htmlFor="q-company-website">Company website</label>
                 <input id="q-company-website" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
@@ -208,7 +182,6 @@ export default function QuoteForm({ preselect }: { preselect: { value: string; t
               </button>
               <p className="fine">Consent and privacy language will appear here once it has been reviewed.</p>
             </form>
-          )}
         </div>
       </div>
     </section>

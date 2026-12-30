@@ -6,6 +6,8 @@ export const SITE = {
   url: "https://gritloans.com",
   phone: "(660) 853-2707",
   email: "peyton@gritloans.com",
+  // LendingPad application, linked from the page people see after requesting a quote.
+  applyUrl: "https://prod.lendingpad.com/grit-loans/pos#/",
 };
 
 // Legal details. Peyton must supply these. null shows a "Placeholder" tag in the footer.
@@ -53,13 +55,13 @@ export type Program = {
   short: string;
   blurb: string;
   uses: string[];
-  primary?: boolean;
   // null shows "To be confirmed".
   highlights: Record<HighlightKey, string | null>;
   more: [string, string][];
+  draws?: string;
 };
 
-// DRAFT TERMS: carried over from the DSCR World site. Peyton must confirm before launch.
+// Terms reviewed with Peyton on the December 23, 2026 call. null shows "To be confirmed".
 export const PROGRAMS: Program[] = [
   {
     id: "dscr",
@@ -69,16 +71,15 @@ export const PROGRAMS: Program[] = [
     blurb:
       "Long-term financing for rental properties, where the property's rental income is a central part of the review.",
     uses: ["Buying a rental property", "Refinancing a rental you own"],
-    primary: true,
     highlights: {
-      properties: "Single-family and 1 to 10 unit rentals",
+      properties: "Single-family through 9 units",
       amounts: "$75K to $3M",
       leverage: "Up to 80% LTV on purchases",
       income: "No personal income or employment verification",
     },
     more: [
       ["Term", "30-year fixed, with interest-only options"],
-      ["Minimum DSCR", "0.80"],
+      ["Minimum DSCR", "No minimum. A lower ratio can mean a higher rate and cost."],
       ["Minimum credit score", "660"],
     ],
   },
@@ -87,15 +88,16 @@ export const PROGRAMS: Program[] = [
     scene: "flip",
     name: "Fix-and-Flip Loans",
     short: "Fix-and-Flip Loans",
-    blurb: "Short-term financing to buy and renovate a property you plan to sell.",
-    uses: ["Purchase plus renovation", "Projects with a planned resale"],
+    blurb: "Short-term financing to buy and renovate a property you plan to sell or hold as a rental.",
+    uses: ["Purchase plus renovation", "Projects with a planned resale or long-term hold"],
     highlights: {
       properties: null,
       amounts: null,
-      leverage: "Up to 90% of purchase and 100% of rehab, capped at 75% of after-repair value",
-      income: null,
+      leverage: "Up to 100% of purchase and rehab for experienced investors, capped at 75% of after-repair value",
+      income: "No personal income or employment verification",
     },
     more: [["Term", "12 to 24 months"]],
+    draws: "Unlimited draws and an easy draw process",
   },
   {
     id: "bridge",
@@ -106,10 +108,10 @@ export const PROGRAMS: Program[] = [
       "Short-term financing that carries a deal from where it is today to its long-term plan, such as a sale or a refinance.",
     uses: ["Closing on a tight timeline", "Holding a property until a refinance"],
     highlights: {
-      properties: "Residential and commercial properties",
-      amounts: null,
+      properties: "Residential properties",
+      amounts: "$75K to $3M",
       leverage: "Up to 80% LTV",
-      income: null,
+      income: "No personal income or employment verification",
     },
     more: [["Payments", "Interest only"]],
   },
@@ -121,12 +123,13 @@ export const PROGRAMS: Program[] = [
     blurb: "Financing to build new investment property from the ground up.",
     uses: ["New builds to sell", "New builds to rent"],
     highlights: {
-      properties: "Single-family to small multifamily",
+      properties: "Single-family through 4 units",
       amounts: null,
       leverage: "Up to 85% of total project cost",
-      income: null,
+      income: "No personal income or employment verification",
     },
     more: [["Funding", "Released in draws as work is completed"]],
+    draws: "Unlimited draws and an easy draw process",
   },
 ];
 
@@ -218,8 +221,12 @@ export const FAQS = [
   },
   {
     q: "What do I need to request a quote?",
-    a: "Your contact information, the loan type, the property state, and an estimated loan amount. Please do not send Social Security numbers, bank statements, or other sensitive documents through the quote form.",
+    a: "Your contact information, the loan type, the property state, an estimated loan amount, and an estimated credit score. Please do not send Social Security numbers, bank statements, or other sensitive documents through the quote form.",
   },
+];
+
+export const CREDIT_SCORES = [
+  "760 or higher", "740 to 759", "720 to 739", "700 to 719", "680 to 699", "660 to 679", "659 or below",
 ];
 
 export const STATES: [string, string][] = [

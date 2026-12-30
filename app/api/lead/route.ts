@@ -3,7 +3,7 @@
 //
 // Today: validates the request and, if LEAD_WEBHOOK_URL is set, forwards it.
 // If it is not set, nothing is sent anywhere and the route says so.
-// Before going live: connect and test the destination (Shape CRM or a form-to-email
+// Before going live: connect and test the destination (RAD CRM or a form-to-email
 // service), add consent wording to the form, and confirm the privacy policy covers it.
 
 import { NextResponse } from "next/server";

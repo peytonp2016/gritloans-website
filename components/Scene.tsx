@@ -71,6 +71,26 @@ function Tree({ x, base, s = 1 }: { x: number; base: number; s?: number }) {
   );
 }
 
+function CalendarPage({ x, y, done = false }: { x: number; y: number; done?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="120" height="120" rx="10" fill={C.wall} />
+      <path d="M0 32V10A10 10 0 0110 0H110A10 10 0 01120 10V32Z" fill={done ? C.green : C.roof} />
+      <rect x="28" y="-9" width="8" height="20" rx="4" fill={C.wallShade} />
+      <rect x="84" y="-9" width="8" height="20" rx="4" fill={C.wallShade} />
+      {done ? (
+        <path d="M34 76L53 95L88 56" fill="none" stroke={C.green} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <g>
+          {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => (
+            <rect key={r + "-" + c} x={16 + c * 24} y={44 + r * 24} width="16" height="16" rx="3" fill={r === 2 && c === 3 ? C.light : C.wallShade} />
+          )))}
+        </g>
+      )}
+    </g>
+  );
+}
+
 function Backdrop({ id }: { id: string }) {
   const stars: [number, number][] = [[70, 60], [210, 110], [330, 40], [520, 80], [640, 36], [740, 130], [440, 150]];
   return (
@@ -146,14 +166,14 @@ const SCENES: Record<SceneVariant, () => ReactElement> = {
       <Tree x={720} base={420} s={0.9} />
     </g>
   ),
+  // One property, two dates: the old loan coming due, and the later sale or refinance.
   bridge: () => (
     <g>
-      <House x={70} base={420} w={190} h={130} seed={1} wall={C.wallShade} />
-      <House x={540} base={420} w={200} h={180} roof={60} seed={2} />
-      <path d="M 165 230 Q 400 20 640 170" fill="none" stroke={C.green} strokeWidth="10" strokeLinecap="round" />
-      <circle cx="165" cy="230" r="11" fill={C.green} />
-      <circle cx="640" cy="170" r="11" fill={C.green} />
-      <Tree x={400} base={420} s={1.1} />
+      <House x={300} base={420} w={200} h={150} roof={56} seed={2} />
+      <Tree x={560} base={420} s={0.9} />
+      <path d="M 150 190 Q 400 40 650 190" fill="none" stroke={C.green} strokeWidth="10" strokeLinecap="round" strokeDasharray="2 24" />
+      <CalendarPage x={90} y={190} />
+      <CalendarPage x={590} y={190} done />
     </g>
   ),
   construction: () => (

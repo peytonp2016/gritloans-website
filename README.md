@@ -22,6 +22,7 @@ Nothing reaches the live site without a merge into `main`.
 | Navigation and mobile menu | `components/Nav.tsx` |
 | DSCR calculator | `components/Calculator.tsx`, math in `lib/dscr.ts` |
 | Quote form | `components/QuoteForm.tsx`, validation in `lib/lead.ts` |
+| Page shown after a quote request | `app/quote-received/page.tsx` |
 | Server route that receives quote requests | `app/api/lead/route.ts` |
 | Colors, type, layout | `app/globals.css` |
 | Logo and images | `public/` |
@@ -34,7 +35,7 @@ Set these under Project > Settings > Environment Variables. See `.env.example`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_LIVE` | `true` removes the "Preview build" bar and lets search engines index the site | off |
 | `NEXT_PUBLIC_LEAD_FORM_LIVE` | `true` makes the quote form actually send requests | off (demo mode) |
-| `LEAD_WEBHOOK_URL` | Private address the server forwards quote requests to (Shape CRM or a form-to-email service) | empty |
+| `LEAD_WEBHOOK_URL` | Private address the server forwards quote requests to (RAD CRM or a form-to-email service) | empty |
 
 Turn on the lead form only after `LEAD_WEBHOOK_URL` is set and a test submission has arrived where it should.
 

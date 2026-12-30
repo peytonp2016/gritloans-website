@@ -10,7 +10,7 @@ export default function Privacy() {
 
       <h2>Information we collect</h2>
       <ul>
-        <li><b>Information you send us.</b> When you request a quote, we ask for your name, email, phone number, loan type, property state, and estimated loan amount.</li>
+        <li><b>Information you send us.</b> When you request a quote, we ask for your name, email, phone number, loan type, property state, estimated loan amount, and estimated credit score range.</li>
         <li><b>How you found us.</b> A quote request may include the page you landed on, the website that referred you, and campaign or referral tags in the link you used.</li>
         <li><b>Technical information.</b> Our hosting and font providers may receive basic information such as your IP address and browser type when a page loads.</li>
       </ul>

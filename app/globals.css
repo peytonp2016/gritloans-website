@@ -178,7 +178,7 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .stack-key i { width: 10px; height: 10px; border-radius: 3px; }
 .stack-key b { color: #fff; font-variant-numeric: tabular-nums; }
 .formula { font-size: .88rem; color: #C4D2E3; }
-.disclaimer { font-size: .88rem; color: var(--muted); max-width: 90ch; margin-top: 22px; }
+.disclaimer { font-size: .88rem; color: var(--muted); margin-top: 22px; text-wrap: pretty; }
 
 /* Program cards */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
@@ -215,7 +215,7 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .modal-title { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.2rem; line-height: 1; text-transform: uppercase; padding-right: 44px; }
 .modal-blurb { color: var(--muted); }
 .modal h4 { margin: 10px 0 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.modal-note { font-size: .86rem; color: var(--muted); }
+.modal-note { font-size: .86rem; color: var(--muted); text-wrap: pretty; }
 .modal-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--mist); display: grid; place-items: center; }
 .modal-close:hover { background: var(--line); }
 
@@ -307,6 +307,14 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .legal { border-top: 1px solid rgba(255,255,255,.14); padding-top: 26px; display: grid; gap: 12px; font-size: .86rem; color: #9FB2CA; }
 .footer .legal-slots { display: flex; flex-wrap: wrap; gap: 10px 26px; color: #C4D2E3; }
 .legal p { max-width: 90ch; }
+
+/* Quote received page */
+.received { max-width: 820px; display: grid; gap: 20px; justify-items: start; }
+.received h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
+.received h2 { font-size: 1.9rem; margin-top: 18px; }
+.received p, .received li { line-height: 1.65; }
+.received ol { list-style: decimal; padding-left: 22px; display: grid; gap: 8px; }
+.received a:not(.btn) { color: var(--green-ink); }
 
 /* Privacy and terms pages */
 .legal-back { margin-left: auto; font-weight: 600; color: var(--navy); }

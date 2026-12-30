@@ -60,6 +60,7 @@ function Highlights({ program, more = false }: { program: Program; more?: boolea
           {program.highlights[key] ? <dd>{program.highlights[key]}</dd> : <dd className="tbc">To be confirmed</dd>}
         </div>
       ))}
+      {program.draws && <div><dt>Draws</dt><dd>{program.draws}</dd></div>}
       {more && program.more.map(([label, value]) => (
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
       ))}
@@ -117,7 +118,7 @@ function Programs({ onQuote, flash }: { onQuote: OnQuote; flash: string }) {
           <h2>Four ways to finance the deal</h2>
           <p className="lede">Compare the highlights to see where your deal fits, then request a quote or open the full program details.</p>
           <p className="notice">
-            <b>Draft terms.</b> These highlights come from the current DSCR World site and need confirmation before launch.
+            <b>Draft terms.</b> Program highlights are being finalized and may change before launch.
           </p>
         </div>
         <div className="cards">
@@ -125,7 +126,6 @@ function Programs({ onQuote, flash }: { onQuote: OnQuote; flash: string }) {
             <article key={p.id} id={"program-" + p.id} className={"card" + (flash === p.id ? " is-flash" : "")}>
               <Photo variant={p.scene} className="card-photo" />
               <div className="card-body">
-                {p.primary && <span className="pill">Our primary program</span>}
                 <h3>{p.name}</h3>
                 <p>{p.blurb}</p>
                 <Highlights program={p} />
