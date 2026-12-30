@@ -20,7 +20,7 @@ const RULES: Record<keyof LeadFields, (v: string) => string> = {
     v.trim().length < 2 ? "Enter your full name." : v.trim().split(/\s+/).length < 2 ? "Enter both first and last name." : "",
   email: (v) =>
     !v.trim() ? "Enter your email address." : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Enter an email like name@example.com." : "",
-  phone: (v) => (v.replace(/\D/g, "").length !== 10 ? "Enter a 10-digit phone number." : ""),
+  phone: (v) => (!/^[2-9]\d{9}$/.test(v.replace(/\D/g, "")) ? "Enter a 10-digit phone number." : ""),
   product: (v) => (!PROGRAMS.some((p) => p.id === v) ? "Choose a loan product." : ""),
   state: (v) => (!STATES.some((s) => s[0] === v) ? "Choose the state where the property is located." : ""),
   amount: (v) => (!Number(v.replace(/\D/g, "")) ? "Enter an estimated loan amount in dollars." : ""),

@@ -11,7 +11,8 @@ const LIVE = process.env.NEXT_PUBLIC_LEAD_FORM_LIVE === "true";
 type Key = keyof LeadFields;
 
 function formatPhone(text: string) {
-  const d = text.replace(/\D/g, "").slice(0, 10);
+  // Autofill often adds the US country code. No US area code starts with 1, so drop it.
+  const d = text.replace(/\D/g, "").replace(/^1+/, "").slice(0, 10);
   if (d.length < 4) return d;
   if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
