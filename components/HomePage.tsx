@@ -57,7 +57,7 @@ function Highlights({ program, more = false }: { program: Program; more?: boolea
       {HIGHLIGHT_LABELS.map(([key, label]) => (
         <div key={key}>
           <dt>{label}</dt>
-          {program.highlights[key] ? <dd>{program.highlights[key]}</dd> : <dd className="tbc">To be confirmed</dd>}
+          {program.highlights[key] ? <dd>{program.highlights[key]}</dd> : <dd className="tbc">To be confirmed by your Loan Officer</dd>}
         </div>
       ))}
       {program.draws && <div><dt>Draws</dt><dd>{program.draws}</dd></div>}

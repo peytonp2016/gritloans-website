@@ -56,13 +56,13 @@ export type Program = {
   short: string;
   blurb: string;
   uses: string[];
-  // null shows "To be confirmed".
+  // null shows "To be confirmed by your Loan Officer".
   highlights: Record<HighlightKey, string | null>;
   more: [string, string][];
   draws?: string;
 };
 
-// Terms reviewed with Peyton on the December 23, 2026 call. null shows "To be confirmed".
+// Terms reviewed with Peyton on the December 23, 2026 call. null shows "To be confirmed by your Loan Officer".
 export const PROGRAMS: Program[] = [
   {
     id: "dscr",
