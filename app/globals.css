@@ -236,7 +236,7 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .steps p { color: var(--muted); font-size: .98rem; }
 
 /* Closings */
-.closings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.closings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .closing { background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--green); }
 .closing-flag { justify-self: start; background: #FFF4D6; color: #5B4300; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; }
 .closing-body { padding: 20px; display: grid; gap: 8px; }

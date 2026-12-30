@@ -15,7 +15,7 @@ export default function Terms() {
       <p>The financing described on this site is for business and investment purposes. It is not for personal, family, or household use.</p>
 
       <h2>Rates, terms, and availability</h2>
-      <p>Program details are examples and can change without notice. Your actual terms depend on the property, the borrower, the loan program, and the market. Programs may not be available in every state.</p>
+      <p>Program details are examples and can change without notice. Your actual terms depend on the property, the borrower, the loan program, and the market. Programs vary by state.</p>
 
       <h2>Calculator</h2>
       <p>The DSCR calculator gives an estimate based on the numbers you enter. Lenders may calculate DSCR differently. The result is not a loan decision.</p>

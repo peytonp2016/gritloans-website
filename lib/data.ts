@@ -13,16 +13,14 @@ export const SITE = {
 // Legal details. Peyton must supply these. null shows a "Placeholder" tag in the footer.
 export const LEGAL: {
   entityName: string | null;
-  companyNmls: string | null;
   individualNmls: string | null;
   address: string | null;
   policiesApproved: boolean;
   effectiveDate: string | null;
 } = {
-  entityName: null, // Exact registered name, e.g. "Example Company, LLC"
-  companyNmls: null, // Number only
-  individualNmls: null, // Peyton's number only
-  address: null,
+  entityName: "Peyton Pedersen LLC", // Exact registered name, e.g. "Example Company, LLC"
+  individualNmls: "2306529", // Peyton's number only
+  address: "307 NW 5th Street, Leon, IA 50144",
   // true removes the "Draft" notice from the Privacy Policy and Terms of Use.
   policiesApproved: false,
   effectiveDate: null, // e.g. "January 15, 2027"
@@ -30,7 +28,6 @@ export const LEGAL: {
 
 // Switches for sections that need approved material before going public.
 export const FEATURES = {
-  // Set to false before launch unless real, approved closings have replaced the examples.
   showClosings: true,
 };
 
@@ -78,7 +75,7 @@ export const PROGRAMS: Program[] = [
     highlights: {
       properties: "Single-family through 9 units",
       amounts: "$75K to $3M",
-      leverage: "Up to 80% LTV on purchases",
+      leverage: "Up to 85% LTV on purchases",
       income: "No personal income or employment verification",
     },
     more: [
@@ -189,13 +186,12 @@ export const STEPS = [
   },
 ];
 
-// Example placeholders only. Replace with approved, verified closings.
-// Real closings get no stock or generated photos: a real photo of the property, or none.
+// Real funded deals from Peyton, December 30, 2026.
+// Closings get no stock or generated photos: a real photo of the property, or none.
 export const CLOSINGS = [
-  { program: "DSCR Rental", type: "Single-family rental purchase" },
-  { program: "Fix-and-Flip", type: "Purchase and renovation" },
-  { program: "Bridge", type: "Short-term bridge to refinance" },
-  { program: "Construction", type: "Ground-up new build" },
+  { program: "DSCR Rental", type: "Single-family rental financing", amount: "$1,396,500", location: "Camdenton, Missouri" },
+  { program: "Fix-and-Flip", type: "Purchase and renovation", amount: "$650,000", location: "Brooksville, Florida" },
+  { program: "Bridge", type: "Short-term bridge financing", amount: "$80,000", location: "Wichita, Kansas" },
 ];
 
 export const FAQS = [
@@ -221,7 +217,7 @@ export const FAQS = [
   },
   {
     q: "Which states do you lend in?",
-    a: "Availability depends on the state and the loan program. Tell us where the property is and we will confirm.",
+    a: "We can help with investment properties in all 50 states. In some states we work through a licensed partner, and programs can vary by state. Tell us where the property is and we will confirm your options.",
   },
   {
     q: "What do I need to request a quote?",

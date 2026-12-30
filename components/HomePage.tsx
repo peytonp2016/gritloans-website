@@ -213,20 +213,16 @@ function Closings() {
         <div className="section-head">
           <p className="eyebrow">Recent closings</p>
           <h2>Deals we have funded</h2>
-          <p className="notice">
-            <b>Example layout.</b> These cards are placeholders. Real transactions will replace them once details are approved.
-          </p>
         </div>
         <div className="closings">
           {CLOSINGS.map((c) => (
             <article key={c.program} className="closing">
               <div className="closing-body">
-                <span className="closing-flag">Example</span>
                 <p className="closing-program">{c.program}</p>
                 <h3>{c.type}</h3>
                 <dl>
-                  <div><dt>Loan amount</dt><dd>To be added</dd></div>
-                  <div><dt>Location</dt><dd>City, State</dd></div>
+                  <div><dt>Loan amount</dt><dd>{c.amount}</dd></div>
+                  <div><dt>Location</dt><dd>{c.location}</dd></div>
                 </dl>
               </div>
             </article>
@@ -312,7 +308,6 @@ function Footer({ onQuote, onProgram }: { onQuote: OnQuote; onProgram: (id: Prog
           <li><a href="/privacy">Privacy Policy</a></li>
           <li><a href="/terms">Terms of Use</a></li>
           <LegalSlot label="Legal company name" value={LEGAL.entityName} />
-          <LegalSlot label="Company NMLS" value={LEGAL.companyNmls && "Company NMLS #" + LEGAL.companyNmls} />
           <LegalSlot label="Peyton Pedersen NMLS" value={LEGAL.individualNmls && "Peyton Pedersen NMLS #" + LEGAL.individualNmls} />
           <LegalSlot label="Business address" value={LEGAL.address} />
         </ul>
@@ -320,7 +315,7 @@ function Footer({ onQuote, onProgram }: { onQuote: OnQuote; onProgram: (id: Prog
           Grit Loans offers financing for business and investment purposes only. Loans are not for personal, family,
           or household use. Nothing on this site is an offer or a commitment to lend. All loans are subject to borrower and property review,
           underwriting approval, and applicable state licensing requirements. Rates, terms, and programs can change
-          without notice and may not be available in every state.
+          without notice and vary by state.
         </p>
         <p>© {new Date().getFullYear()} {LEGAL.entityName ?? SITE.name}. All rights reserved.</p>
       </div>
@@ -346,7 +341,7 @@ export default function HomePage() {
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); scrollToId("main"); }}>Skip to content</a>
       {!SITE_LIVE && (
-        <p className="preview-bar"><b>Preview build</b> Forms run in demo mode. Closings are examples. Loan terms and legal text are drafts.</p>
+        <p className="preview-bar"><b>Preview build</b> Forms run in demo mode. Loan terms and legal text are drafts.</p>
       )}
       <Nav onQuote={() => onQuote()} onProgram={onProgram} links={LINKS} />
       <main id="main">
